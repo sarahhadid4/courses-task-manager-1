@@ -69,50 +69,8 @@ flowchart LR
 
 ### Requirements
 
-- Node.js 22 or later.
-- PostgreSQL 14 or later.
-
-### 1. Set up the database
-
-Create a PostgreSQL database named `student_task_manager`:
-
-```bash
-psql -U postgres -c "CREATE DATABASE student_task_manager;"
-```
-
-### 2. Configure and start the back end
-
-Open a terminal in the project folder and run:
-
-```bash
-cd server
-cp .env.example .env
-```
-
-Open `server/.env` and update `DATABASE_URL` with your local PostgreSQL username, password and database name. Add strong, separate values for `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`.
-
-Then run:
-
-```bash
-npm install
-npm run seed
-npm start
-```
-
-The API runs at `http://localhost:4000`. Its health endpoint is `http://localhost:4000/api/health`.
-
-### 3. Start the front end
-
-Open a second terminal in the project root and run:
-
-```bash
-npm install
-npm start
-```
-
-The local front end is served at `http://localhost:3000`.
-
-Do not commit `server/.env`. The example file contains placeholders and can be shared safely.
+- Node.js .
+- PostgreSQL
 
 ## Demo accounts
 
@@ -141,7 +99,6 @@ We added security controls in the API and front end, including:
 - Error handling that avoids returning stack traces to clients.
 - Git ignore rules and a secret scan in the GitHub Actions workflow.
 
-Uploaded attachments are stored in PostgreSQL rather than on the server's local disk. This avoids losing attachment files when a cloud host replaces an application instance during deployment.
 
 ## Automated tests
 
@@ -153,30 +110,7 @@ The repository includes three test groups:
 | API integration tests | Authentication, permissions, courses, tasks, attachments and security cases | 28 |
 | Front-end browser tests | Sign-up, role-specific screens, courses, dates, attachments, XSS protection and logout | 16 |
 
-Run the backend unit tests with:
 
-```bash
-cd server
-npm run test:unit
-```
-
-The API integration tests need a running PostgreSQL database with the demo accounts seeded:
-
-```bash
-cd server
-npm run seed
-npm run test:integration
-```
-
-Run the front-end browser tests from the project root:
-
-```bash
-npm install
-npx playwright install chromium
-npm run test:frontend
-```
-
-The full `npm test` command runs the back-end and front-end test suites. The back-end integration tests require the database setup described above.
 
 ## GitHub Actions and deployment configuration
 
