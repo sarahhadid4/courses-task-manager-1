@@ -193,34 +193,11 @@ The `render.yaml` file describes three Render resources: a PostgreSQL database, 
 
 ### Deployment status
 
-The repository includes the deployment configuration, but a public deployment is only complete after the repository has been connected to Render, the required environment values and GitHub secrets have been added, and the live health check has succeeded. Add the actual GitHub and Render URLs below after completing those steps.
-
 | Resource | URL / status |
 |---|---|
-| GitHub repository | Add the repository URL |
+| GitHub repository | (https://github.com/sarahhadid4/courses-task-manager-1) |
 | Front-end website | Add the Render URL after deployment |
 | Backend API | Add the Render URL after deployment |
 | API health check | Add the `/api/health` URL after deployment |
 
-For the exact setup steps, see [Deployment guide](#deployment-steps).
 
-### Deployment steps
-
-1. Create a GitHub repository and push this project to it.
-2. In Render, choose **New → Blueprint** and connect the GitHub repository. Render reads `render.yaml` and creates the database, API and front-end services.
-3. Set `CORS_ORIGINS` on the API to the deployed front-end origin.
-4. Set `API_BASE` on the front end to the deployed API origin.
-5. Copy the API and front-end Deploy Hook URLs from their Render service settings.
-6. In the GitHub repository, create an environment named `production`. Add `RENDER_API_DEPLOY_HOOK` and `RENDER_WEB_DEPLOY_HOOK` as secrets, and `API_URL` and `WEB_URL` as variables.
-7. Run the GitHub Actions workflow and confirm that the tests, deployment steps and live health checks succeed.
-8. Add the real URLs to the table above.
-
-Never put deploy-hook URLs, database credentials or JWT secrets in this README or in source code.
-
-## Git workflow
-
-We use feature branches and pull requests so that changes can be reviewed before they are merged into `main`. The `CONTRIBUTING.md` file explains the workflow. Each team member should use their own Git name and email for commits so the contribution history remains accurate.
-
-## Current release checks
-
-Before presenting or using the hosted version, we still need to complete the account-dependent deployment steps above, confirm that the live API and front end work, and review dependency-audit findings. In particular, the current back-end package manifest still specifies Multer 1.x; upgrade it to a maintained 2.x release and commit the updated package lock before treating the hosted version as the final release.
