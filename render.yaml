@@ -1,4 +1,4 @@
-# Render Blueprint: managed PostgreSQL + backend web service + static front end, all served over HTTPS.
+# Render Blueprint: Neon PostgreSQL + backend web service + static front end, all served over HTTPS.
 # Deploys are triggered by GitHub Actions (autoDeploy: false) only AFTER tests pass on main.
 services:
   - type: web
