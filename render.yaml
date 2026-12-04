@@ -1,11 +1,5 @@
 # Render Blueprint: managed PostgreSQL + backend web service + static front end, all served over HTTPS.
 # Deploys are triggered by GitHub Actions (autoDeploy: false) only AFTER tests pass on main.
-databases:
-  - name: courses-db
-    databaseName: courses_task_manager
-    user: courses_app
-    plan: free            # use "basic-256mb" or higher for a defense that must stay online beyond the free window
-
 services:
   - type: web
     name: courses-api
@@ -20,9 +14,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: courses-db
-          property: connectionString
+        sync: false
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
