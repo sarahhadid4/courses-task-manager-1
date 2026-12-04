@@ -1,0 +1,61 @@
+# Render Blueprint: managed PostgreSQL + backend web service + static front end, all served over HTTPS.
+# Deploys are triggered by GitHub Actions (autoDeploy: false) only AFTER tests pass on main.
+databases:
+  - name: courses-db
+    databaseName: courses_task_manager
+    user: courses_app
+    plan: free            # use "basic-256mb" or higher for a defense that must stay online beyond the free window
+
+services:
+  - type: web
+    name: courses-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run start:prod      # applies schema + built-in accounts, then starts the API
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: courses-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false                       # set to the front-end URL, e.g. https://courses-web.onrender.com
+      - key: API_RATE_LIMIT_MAX
+        value: "300"
+      - key: AUTH_RATE_LIMIT_MAX
+        value: "20"
+
+  - type: web
+    name: courses-web
+    runtime: static
+    buildCommand: node scripts/build-frontend.js
+    staticPublishPath: dist
+    autoDeploy: false
+    envVars:
+      - key: API_BASE
+        sync: false                       # set to the backend URL, e.g. https://courses-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
